@@ -58,7 +58,7 @@
   - 用户名/密码表单
   - `GitHub`、`GitCode` 两个 OAuth 入口，均指向对应 `.../auth/login/{provider}`，可点击。
 
-<img width="2552" height="1261" alt="image" src="https://github.com/user-attachments/assets/e836bf2d-a5ed-4d4f-8ff0-03b50955107d" />
+<img src="https://github.com/user-attachments/assets/e836bf2d-a5ed-4d4f-8ff0-03b50955107d" alt="image" width="100%" />
 
 
 *图 1　登录页：用户名/密码表单，以及 GitHub、GitCode 两个 OAuth 入口。*
@@ -68,11 +68,11 @@
   - **用户名+密码（管理员）**：登录成功进入控制台，`/me` 显示角色「管理员」。
   - **GitCode（普通用户）**：完成 OAuth 授权，成功进入控制台，页面显示昵称「林中书」。
 
-<img width="2560" height="1389" alt="image" src="https://github.com/user-attachments/assets/67df47d5-7f07-4645-ab05-669f2bca3b40" />
+<img src="https://github.com/user-attachments/assets/67df47d5-7f07-4645-ab05-669f2bca3b40" alt="image" width="100%" />
 
   - **GitHub（普通用户）**：完成 OAuth 授权，成功进入控制台，页面显示昵称「Linzhongshui」。
 
-<img width="2557" height="1392" alt="image" src="https://github.com/user-attachments/assets/46f02601-3bb3-4c06-ada0-a90e5999c8ab" />
+<img src="https://github.com/user-attachments/assets/46f02601-3bb3-4c06-ada0-a90e5999c8ab" alt="image" width="100%" />
 
 ### 3.4 安全要点（实现与测试覆盖）
 
@@ -98,25 +98,25 @@
 
 - 管理员登录后侧栏出现：`用户管理`、`平台配置`（另含数据工作台），用户名旁显示「管理员」。
 
-<img width="1496" height="867" alt="image" src="https://github.com/user-attachments/assets/74dba622-7529-4088-b6b7-985ca68c355c" />
+<img src="https://github.com/user-attachments/assets/74dba622-7529-4088-b6b7-985ca68c355c" alt="image" width="100%" />
 
 *图 2　管理员控制台，侧栏出现「数据工作台 / 用户管理 / 平台配置」，右上显示角色「管理员」。*
 
 - 普通用户（GitCode「林中书」）登录后侧栏仅有：`首页 / 控制台 / 测评配置 / 任务管理 / 报告管理 / 测评榜单`，**无**任何管理入口。
 
-<img width="1496" height="867" alt="image" src="https://github.com/user-attachments/assets/253a2c79-5003-4418-a815-7b9f0b46f54f" />
+<img src="https://github.com/user-attachments/assets/253a2c79-5003-4418-a815-7b9f0b46f54f" alt="image" width="100%" />
 
 *图 3　普通用户（GitCode「林中书」）控制台，侧栏无「数据工作台 / 用户管理 / 平台配置」。*
 
 - 普通用户直接访问 `https://179.214.2.3/#admin/users`：页面显示 `403 · 无权访问该页面 … 仅管理员可执行 … 返回控制台`，且不渲染用户表。
 
-<img width="1496" height="867" alt="image" src="https://github.com/user-attachments/assets/baf29f2a-67d0-4eb5-ab2b-2f10690c14dd" />
+<img src="https://github.com/user-attachments/assets/baf29f2a-67d0-4eb5-ab2b-2f10690c14dd" alt="image" width="100%" />
 
 *图 4　普通用户直接访问 `#admin/users`，页面显示「403 · 无权访问」。*
 
 - 「平台配置」同样仅管理员可见。
 
-<img width="1481" height="905" alt="image" src="https://github.com/user-attachments/assets/b1b4557d-16a3-40eb-964d-7209aa2cc307" />
+<img src="https://github.com/user-attachments/assets/b1b4557d-16a3-40eb-964d-7209aa2cc307" alt="image" width="100%" />
 
 *图 5　「平台配置」页，仅管理员可进入。*
 
@@ -149,7 +149,7 @@
   - 仅超级管理员可停用/恢复管理员与超级管理员。
   - 停用后状态列显示「停用」，恢复后显示「正常」。
 
-<img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/e3974de7-e4cf-4503-9e5d-5c1933fc2d59" />
+<img src="https://github.com/user-attachments/assets/e3974de7-e4cf-4503-9e5d-5c1933fc2d59" alt="image" width="100%" />
 
 - **最后一位有效超管保护**：停用超级管理员前，校验必须存在另一位未停用的超级管理员，否则返回 `409「最后一个有效超级管理员不可停用」`；并发请求通过对 `active_superadmins` 的 `SELECT … FOR UPDATE`（按 id 排序）串行化，避免竞态绕过。
 - **审计**：停用/恢复写入 `audit_event`，记录操作者、目标用户、`suspended.to` 与本次吊销的会话数 `revoked_sessions`，可在审计查询接口追溯。
@@ -157,11 +157,11 @@
 - **前端表现**：用户表每行的「停用/恢复」按钮按角色可用性控制（管理员行、超管行按钮禁用，普通用户行可用，见 4.3 与图 6）。
 - **自动化覆盖**：`backend/tests/test_admin_roles.py` 覆盖停用吊销会话、恢复、越权 403 与最后超管保护；本轮 42 条回归全部通过。
 
-<img width="2559" height="1390" alt="image" src="https://github.com/user-attachments/assets/6a1a2080-3dc8-4298-8770-e74e48d90dbf" />
+<img src="https://github.com/user-attachments/assets/6a1a2080-3dc8-4298-8770-e74e48d90dbf" alt="image" width="100%" />
 
-<img width="2560" height="1391" alt="image" src="https://github.com/user-attachments/assets/1784e186-089e-4141-9eee-99fa5f8b3a6c" />
+<img src="https://github.com/user-attachments/assets/1784e186-089e-4141-9eee-99fa5f8b3a6c" alt="image" width="100%" />
 
-<img width="2560" height="1390" alt="image" src="https://github.com/user-attachments/assets/7e7841ce-e3f2-4713-9de8-b34e6e4c3525" />
+<img src="https://github.com/user-attachments/assets/7e7841ce-e3f2-4713-9de8-b34e6e4c3525" alt="image" width="100%" />
 
 ## 五、用户管理
 
@@ -187,7 +187,7 @@
 
 页面含「按登录名/昵称/邮箱搜索」框、「创建用户名账号」按钮，并显示「共 5 位用户」。三类来源账号并存，直接证明 GitHub、GitCode、用户名密码三种接入都真实产生了用户记录。
 
-<img width="2560" height="1312" alt="image" src="https://github.com/user-attachments/assets/0074d048-0813-4b16-9dd2-5c15e9a16bb6" />
+<img src="https://github.com/user-attachments/assets/0074d048-0813-4b16-9dd2-5c15e9a16bb6" alt="image" width="100%" />
 
 *图 6　用户管理页列出 5 位真实用户（GitCode / GitHub / 用户名），含搜索框、「创建用户名账号」入口，以及按角色控制的操作列。*
 
