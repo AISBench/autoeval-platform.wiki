@@ -58,7 +58,7 @@
   - 用户名/密码表单
   - `GitHub`、`GitCode` 两个 OAuth 入口，均指向对应 `.../auth/login/{provider}`，可点击。
 
-<img width="2560" height="1393" alt="image" src="https://github.com/user-attachments/assets/23ec9841-a146-41d2-9674-286f21460bb1" />
+<img width="2552" height="1261" alt="image" src="https://github.com/user-attachments/assets/0d3b124e-d542-4703-9025-3873b0fdb0fb" />
 
 
 *图 1　登录页：用户名/密码表单，以及 GitHub、GitCode 两个 OAuth 入口。*
