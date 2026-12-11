@@ -1,5 +1,20 @@
 # AutoEval 自定义配置与任务详情自测报告
 
+## v1.0.18 回复侧栏验证
+
+本轮验证对应 [提交 ee3bca1](https://github.com/AISBench/autoeval-platform/pull/9/commits/ee3bca1112d7f0ee1d1ceeca03f171fd7e4d9cca)。在「样本执行记录」中点击「查看回复」，即可在右侧抽屉核对当前 Case 和尝试的回复。关闭按钮和 Esc 均可返回样本列表。
+
+| 验证项 | 执行结果 |
+| --- | --- |
+| 隔离 PostgreSQL | Alembic 升级成功，默认 pytest 712 项通过，303 项按环境条件跳过，11 条警告。已回收测试库。 |
+| 前端 | 模块边界检查、TypeScript 类型检查和生产构建通过，Vite 提示主资源包超过 500 kB。Ruff 和 Git 差异检查通过。 |
+| 浏览器模拟接口 | 单独启用浏览器测试，运行任务详情与监控模块 test_browser_monitor.py，40 项全部通过。覆盖指标下钻、单次尝试的查询条件、抽屉关闭及归档状态展示。 |
+| 真实归档只读回看 | 从数据集指标和样本行进入同一 DeepSWE Case，核对 53 条回复分为 25、25、3 条，首条为 119 Token，第 53 条位于末页。390 像素宽度下页面无横向溢出。 |
+
+本轮未调用真实模型，未执行生产部署。
+
+## v1.0.17 配置绑定验证
+
 验证日期为 2026-12-11，前端版本为 v1.0.17。本报告对应提交 `58567c9`，基线为 `sync/platform-main` 的 `ce37ce7`。[关联 PR #9](https://github.com/AISBench/autoeval-platform/pull/9)
 
 ## 验证结果
