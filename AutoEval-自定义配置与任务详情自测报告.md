@@ -1,5 +1,3 @@
-# AutoEval 自定义配置与任务详情自测报告
-
 ## v1.0.18 回复侧栏验证
 
 本轮验证对应 [提交 ee3bca1](https://github.com/AISBench/autoeval-platform/pull/9/commits/ee3bca1112d7f0ee1d1ceeca03f171fd7e4d9cca)。在「样本执行记录」中点击「查看回复」，即可在右侧抽屉核对当前 Case 和尝试的回复。关闭按钮和 Esc 均可返回样本列表。
