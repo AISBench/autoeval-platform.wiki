@@ -1,4 +1,4 @@
-[转测使用指南](https://github.com/AISBench/autoeval-platform/wiki/Transfer-Guides) · 需求 #11 · AutoEval v1.5.0
+[转测使用指南](https://github.com/AISBench/autoeval-platform/wiki/%E8%BD%AC%E6%B5%8B%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97) · 需求 #11 · AutoEval v1.5.0
 
 ## 分别完成两个 Agent 数据集的小规模验证
 
@@ -32,4 +32,4 @@
 
 ---
 
-截图来源为本地控制台及两个已有 Agent 任务。　 [返回目录](https://github.com/AISBench/autoeval-platform/wiki/Transfer-Guides)
+截图来源为本地控制台及两个已有 Agent 任务。　 [返回目录](https://github.com/AISBench/autoeval-platform/wiki/%E8%BD%AC%E6%B5%8B%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97)

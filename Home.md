@@ -2,7 +2,7 @@
 
 ## 转测导航
 
-适用版本为 **v1.5.0**。可按原需求编号打开图文指南，也可从[转测使用指南](https://github.com/AISBench/autoeval-platform/wiki/Transfer-Guides)按操作流程查阅。
+适用版本为 **v1.5.0**。可按原需求编号打开图文指南，也可从[转测使用指南](https://github.com/AISBench/autoeval-platform/wiki/%E8%BD%AC%E6%B5%8B%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97)按操作流程查阅。
 
 | 原编号 | 需求名称及使用指南 |
 | --- | --- |
